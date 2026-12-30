@@ -1,22 +1,22 @@
 /* Editorial pages share the portfolio's paper, ink, forest and type palette. */
-:root{--paper:#f7f3ec;--ink:#1a1c18;--mid:#4e5249;--forest:#2e5230;--line:rgba(46,82,48,.12)}
+:root{--paper:#f7f3ec;--ink:#1a1c18;--mid:#4e5249;--writing-forest:#2e5230;--line:rgba(46,82,48,.12)}
 .writing-feature{padding:2.2rem 0 1rem;border-top:1px solid var(--line)}
 .writing-feature h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;line-height:1.13;margin:0 0 .7rem}
 .writing-feature h3 a{color:inherit;text-decoration:none;text-underline-offset:.16em;text-decoration-thickness:1px}
-.writing-feature h3 a:hover{text-decoration:underline;color:var(--forest)}
+.writing-feature h3 a:hover{text-decoration:underline;color:var(--writing-forest)}
 .writing-feature .writing-subtitle{font-size:1.18rem;font-style:italic;color:var(--mid);line-height:1.6;margin:0 0 1.2rem}
 .writing-meta,.writing-back{font:400 11px/1.8 'DM Mono',monospace;letter-spacing:.07em;color:var(--mid)}
 .writing-meta{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
 .editorial{--line:rgba(46,82,48,.18);margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 .editorial *{box-sizing:border-box}
-.editorial a{color:var(--forest);text-underline-offset:.2em;text-decoration-thickness:1px}
+.editorial a{color:var(--writing-forest);text-underline-offset:.2em;text-decoration-thickness:1px}
 .editorial a:hover{color:#a01a1a}
-.editorial a:focus-visible,.editorial button:focus-visible{outline:2px solid var(--forest);outline-offset:5px}
+.editorial a:focus-visible,.editorial button:focus-visible{outline:2px solid var(--writing-forest);outline-offset:5px}
 .editorial .site-nav{min-height:80px;max-width:1440px;margin:auto;padding:20px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}
 .editorial .site-logo{font:400 20px 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em;text-decoration:none;color:var(--ink)}
 .editorial .site-links{display:flex;list-style:none;gap:26px;padding:0;margin:0}
 .editorial .site-links a{font:400 10px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mid);padding:12px 0}
-.editorial .site-links a[aria-current]{color:var(--forest);border-bottom:1px solid var(--forest)}
+.editorial .site-links a[aria-current]{color:var(--writing-forest);border-bottom:1px solid var(--writing-forest)}
 .editorial .menu-toggle{display:none;background:none;border:1px solid var(--line);padding:10px 12px;font:11px 'DM Mono',monospace;color:var(--ink)}
 .skip-link{position:absolute;left:20px;top:-100px;padding:12px;background:var(--paper);z-index:10}
 .skip-link:focus{top:10px}
