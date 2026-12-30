@@ -256,7 +256,7 @@ section{scroll-margin-top:64px;}
   display:grid;grid-template-columns:clamp(140px,18vw,200px) 1fr;gap:clamp(1.5rem,3vw,3rem);
   padding:4.5rem 0;border-bottom:1px solid var(--line);
 }
-.exp-item:first-child{padding-top:0;}
+.exp-item:first-of-type{padding-top:0;}
 .exp-item:last-child{border-bottom:none;}
 .exp-left{}
 .exp-date{
@@ -539,10 +539,10 @@ section{scroll-margin-top:64px;}
   <a href="#" class="nav-logo">Mohid Khan</a>
   <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#writing">Writing</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
-    <li><a href="#writing">Writing</a></li>
   </ul>
   <button type="button" class="nav-mobile-toggle" id="toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -606,52 +606,14 @@ section{scroll-margin-top:64px;}
 
 <div class="rule"></div>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="wrap section">
-    <p class="eyebrow rv">Technical Skills</p>
-    <div class="skills-grid">
-      <div class="skill-block rv">
-        <p class="skill-head">Systems Engineering</p>
-        <ul class="skill-items">
-          <li>Requirements definition &amp; traceability</li>
-          <li>System architecture &amp; trade studies</li>
-          <li>Interface Control Documents (ICDs)</li>
-          <li>DFMEA &amp; CONOPS</li>
-          <li>Verification &amp; Validation (V&amp;V)</li>
-          <li>HW&ndash;SW integration</li>
-          <li>Test plan execution</li>
-        </ul>
-      </div>
-      <div class="skill-block rv d1">
-        <p class="skill-head">Robotics &amp; Autonomy</p>
-        <ul class="skill-items">
-          <li>Robot behavior design</li>
-          <li>Motion &amp; task planning</li>
-          <li>Applied optimal control</li>
-          <li>Teleoperation systems</li>
-          <li>Multi-robot coordination</li>
-          <li>Simulation (ROS, Gazebo, MuJoCo)</li>
-          <li>Human&ndash;robot interaction</li>
-        </ul>
-      </div>
-      <div class="skill-block rv d2">
-        <p class="skill-head">Software &amp; Hardware</p>
-        <ul class="skill-items">
-          <li>Python, C++, MATLAB</li>
-          <li>Linux, Docker</li>
-          <li>SQL, Jupyter</li>
-          <li>CAD (Onshape, SolidWorks)</li>
-          <li>PCB design &amp; debug</li>
-          <li>Rapid prototyping</li>
-          <li>Sheet-metal design &amp; test fixtures</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
+
+
+
+<!-- WRITING:START -->
+<section id="writing" aria-labelledby="writing-heading"><div class="wrap section"><div class="writing-section-heading"><h2 id="writing-heading" class="eyebrow">Writing</h2><a class="writing-back" href="/writing/">All essays</a></div><div class="essay-shelf"><article class="writing-feature"><a class="essay-tile" href="/writing/the-maturation-of-ambition/"><div class="tile-cover"><span class="tile-label">An essay by Mohid A. Khan</span><h3>The Maturation of Ambition</h3><span class="tile-open">Read essay</span></div><div class="tile-caption"><p class="writing-subtitle">Reflections on hard work, greatness, and a life well lived.</p><p class="writing-meta"><time datetime="2026-12">December 2026</time><span>11 min read</span></p></div></a></article></div></div></section>
 <div class="rule"></div>
+<!-- WRITING:END -->
 
 <!-- EXPERIENCE -->
 <section id="experience">
@@ -748,6 +710,53 @@ section{scroll-margin-top:64px;}
       </div>
     </div>
 
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap section">
+    <p class="eyebrow rv">Technical Skills</p>
+    <div class="skills-grid">
+      <div class="skill-block rv">
+        <p class="skill-head">Systems Engineering</p>
+        <ul class="skill-items">
+          <li>Requirements definition &amp; traceability</li>
+          <li>System architecture &amp; trade studies</li>
+          <li>Interface Control Documents (ICDs)</li>
+          <li>DFMEA &amp; CONOPS</li>
+          <li>Verification &amp; Validation (V&amp;V)</li>
+          <li>HW&ndash;SW integration</li>
+          <li>Test plan execution</li>
+        </ul>
+      </div>
+      <div class="skill-block rv d1">
+        <p class="skill-head">Robotics &amp; Autonomy</p>
+        <ul class="skill-items">
+          <li>Robot behavior design</li>
+          <li>Motion &amp; task planning</li>
+          <li>Applied optimal control</li>
+          <li>Teleoperation systems</li>
+          <li>Multi-robot coordination</li>
+          <li>Simulation (ROS, Gazebo, MuJoCo)</li>
+          <li>Human&ndash;robot interaction</li>
+        </ul>
+      </div>
+      <div class="skill-block rv d2">
+        <p class="skill-head">Software &amp; Hardware</p>
+        <ul class="skill-items">
+          <li>Python, C++, MATLAB</li>
+          <li>Linux, Docker</li>
+          <li>SQL, Jupyter</li>
+          <li>CAD (Onshape, SolidWorks)</li>
+          <li>PCB design &amp; debug</li>
+          <li>Rapid prototyping</li>
+          <li>Sheet-metal design &amp; test fixtures</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -878,10 +887,7 @@ section{scroll-margin-top:64px;}
     </div>
   </div>
 </section>
-<!-- WRITING:START -->
-<section id="writing" aria-labelledby="writing-heading"><div class="wrap section"><h2 id="writing-heading" class="eyebrow">Writing</h2><article class="writing-feature"><h3><a href="/writing/the-maturation-of-ambition/">The Maturation of Ambition</a></h3><p class="writing-subtitle">Reflections on hard work, greatness, and a life well lived.</p><p class="writing-meta"><time datetime="2026-12">December 2026</time><span>11 min read</span></p></article></div></section>
-<div class="rule"></div>
-<!-- WRITING:END -->
+
 <!-- HADITH BAND -->
 <div class="hadith">
   <p class="hadith-arabic">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</p>

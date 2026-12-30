@@ -70,7 +70,7 @@ def render(source):
 
 def nav():
     return '''<a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Main navigation"><a class="site-logo" href="/">Mohid Khan</a><button class="menu-toggle" aria-expanded="false" aria-controls="site-links">Menu</button><ul class="site-links" id="site-links"><li><a href="/#about">About</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#research">Research</a></li><li><a href="/#publications">Publications</a></li><li><a href="/writing/" aria-current="page">Writing</a></li></ul></nav>'''
+<nav class="site-nav" aria-label="Main navigation"><a class="site-logo" href="/">Mohid Khan</a><button class="menu-toggle" aria-expanded="false" aria-controls="site-links">Menu</button><ul class="site-links" id="site-links"><li><a href="/#about">About</a></li><li><a href="/writing/" aria-current="page">Writing</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#research">Research</a></li><li><a href="/#publications">Publications</a></li></ul></nav>'''
 
 def shell(title, description, path, body, structured=None):
     schema = '<script type="application/ld+json">' + json.dumps(structured,ensure_ascii=False) + '</script>' if structured else ''
@@ -83,8 +83,8 @@ def shell(title, description, path, body, structured=None):
 <link rel="stylesheet" href="/assets/writing.css">{schema}<script src="/assets/writing.js" defer></script></head>
 <body class="editorial">{nav()}{body}</body></html>\n'''
 
-def feature(item):
-    return f'''<article class="writing-feature"><h3><a href="/writing/{item['slug']}/">{esc(item['title'])}</a></h3><p class="writing-subtitle">{esc(item['subtitle'])}</p><p class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time><span>{item['reading_time']} min read</span></p></article>'''
+def feature(item, heading="h3"):
+    return f'''<article class="writing-feature"><a class="essay-tile" href="/writing/{item['slug']}/"><div class="tile-cover"><span class="tile-label">An essay by {esc(item['author'])}</span><{heading}>{esc(item['title'])}</{heading}><span class="tile-open">Read essay</span></div><div class="tile-caption"><p class="writing-subtitle">{esc(item['subtitle'])}</p><p class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time><span>{item['reading_time']} min read</span></p></div></a></article>'''
 
 items = json.loads((ROOT/'writing/essays.json').read_text())
 for item in items:
@@ -94,19 +94,19 @@ for item in items:
     schema = {'@context':'https://schema.org','@type':'Article','headline':item['title'],'description':item['subtitle'],'author':{'@type':'Person','name':item['author'],'url':BASE+'/'},'datePublished':item.get('published', item['date']),'inLanguage':'en','mainEntityOfPage':BASE+'/writing/'+item['slug']+'/' ,'timeRequired':f'PT{minutes}M'}
     page = f'''<main id="main" class="essay"><article aria-labelledby="essay-title"><header class="essay-header"><a class="writing-back" href="/writing/">Writing</a><h1 id="essay-title">{esc(item['title'])}</h1><p class="essay-deck">{esc(item['subtitle'])}</p><p class="essay-byline">{item['author']}</p><div class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time><span>{minutes} min read</span></div></header><div class="essay-body">{body}</div></article><footer class="essay-end"><a class="writing-back" href="/writing/">← Return to Writing</a></footer></main><dialog class="art-dialog" aria-label="Enlarged artwork"><button type="button" autofocus>Close</button><img alt=""><p></p></dialog>'''
     (ROOT/'writing'/item['slug']/'index.html').write_text(shell(item['title'],item['subtitle'],'/writing/'+item['slug']+'/',page,schema))
-listing = '<main id="main" class="index-page"><h1>Writing</h1>' + ''.join(feature(i) for i in items) + '</main>'
+listing = '<main id="main" class="index-page"><header class="writing-index-header"><p class="writing-back">Mohid A. Khan</p><h1>Writing</h1></header><div class="essay-shelf">' + ''.join(feature(i, 'h2') for i in items) + '</div></main>'
 (ROOT/'writing/index.html').write_text(shell('Writing','Essays by Mohid A. Khan.','/writing/',listing))
 home = ROOT/'index.html'
 s = home.read_text()
 start, end = '<!-- WRITING:START -->', '<!-- WRITING:END -->'
-section = start + '\n<section id="writing" aria-labelledby="writing-heading"><div class="wrap section"><h2 id="writing-heading" class="eyebrow">Writing</h2>' + ''.join(feature(i) for i in items) + '</div></section>\n<div class="rule"></div>\n' + end
+section = start + '\n<section id="writing" aria-labelledby="writing-heading"><div class="wrap section"><div class="writing-section-heading"><h2 id="writing-heading" class="eyebrow">Writing</h2><a class="writing-back" href="/writing/">All essays</a></div><div class="essay-shelf">' + ''.join(feature(i) for i in items) + '</div></div></section>\n<div class="rule"></div>\n' + end
 if start in s:
     s = s[:s.index(start)] + section + s[s.index(end)+len(end):]
 else:
-    s = s.replace('<!-- HADITH BAND -->',section+'\n<!-- HADITH BAND -->')
+    s = s.replace('<!-- EXPERIENCE -->',section+'\n<!-- EXPERIENCE -->',1)
 if 'href="assets/writing.css"' not in s:
     s = s.replace('</head>','<link rel="stylesheet" href="assets/writing.css">\n</head>')
 if '<li><a href="#writing">Writing</a></li>' not in s:
-    s = s.replace('<li><a href="#publications">Publications</a></li>','<li><a href="#publications">Publications</a></li>\n    <li><a href="#writing">Writing</a></li>')
+    s = s.replace('<li><a href="#about">About</a></li>','<li><a href="#about">About</a></li>\n    <li><a href="#writing">Writing</a></li>')
 home.write_text(s)
 print('Built',len(items),'essay(s):', ', '.join(f"{i['title']} ({i['reading_time']} min)" for i in items))
