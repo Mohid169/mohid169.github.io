@@ -3,7 +3,6 @@
 from pathlib import Path
 import html
 import json
-import math
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +65,7 @@ def render(source):
             rendered += ' <a href="https://doi.org/10.1016/j.envint.2021.106595">Original analysis</a>.'
         refs.append(f'<li id="fn-{n}">{rendered} <a class="backref" href="#fnref-{n}" role="doc-backlink" aria-label="Return to reference {n}">↩</a></li>')
     out.append('<section class="references" role="doc-endnotes" aria-labelledby="references"><h2 id="references">References</h2><ol>' + ''.join(refs) + '</ol></section>')
-    return '\n'.join(out), math.ceil(len(re.findall(r"\b[\w’-]+\b", re.sub(r'\[INSERT[^\]]+\]','',main))) / 230)
+    return '\n'.join(out)
 
 def nav():
     return '''<a class="skip-link" href="#main">Skip to content</a>
@@ -84,15 +83,14 @@ def shell(title, description, path, body, structured=None):
 <body class="editorial">{nav()}{body}</body></html>\n'''
 
 def feature(item, heading="h3"):
-    return f'''<article class="writing-feature"><a class="essay-tile" href="/writing/{item['slug']}/"><div class="tile-cover"><span class="tile-label">An essay by {esc(item['author'])}</span><{heading}>{esc(item['title'])}</{heading}><span class="tile-open">Read essay</span></div><div class="tile-caption"><p class="writing-subtitle">{esc(item['subtitle'])}</p><p class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time><span>{item['reading_time']} min read</span></p></div></a></article>'''
+    return f'''<article class="writing-feature"><a class="essay-tile" href="/writing/{item['slug']}/"><div class="tile-cover"><span class="tile-label">An essay by {esc(item['author'])}</span><{heading}>{esc(item['title'])}</{heading}><span class="tile-open">Read essay</span></div><div class="tile-caption"><p class="writing-subtitle">{esc(item['subtitle'])}</p><p class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time></p></div></a></article>'''
 
 items = json.loads((ROOT/'writing/essays.json').read_text())
 for item in items:
     source = (ROOT/'writing'/item['slug']/'essay.md').read_text()
-    body, minutes = render(source)
-    item['reading_time'] = minutes
-    schema = {'@context':'https://schema.org','@type':'Article','headline':item['title'],'description':item['subtitle'],'author':{'@type':'Person','name':item['author'],'url':BASE+'/'},'datePublished':item.get('published', item['date']),'inLanguage':'en','mainEntityOfPage':BASE+'/writing/'+item['slug']+'/' ,'timeRequired':f'PT{minutes}M'}
-    page = f'''<main id="main" class="essay"><article aria-labelledby="essay-title"><header class="essay-header"><a class="writing-back" href="/writing/">Writing</a><h1 id="essay-title">{esc(item['title'])}</h1><p class="essay-deck">{esc(item['subtitle'])}</p><p class="essay-byline">{item['author']}</p><div class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time><span>{minutes} min read</span></div></header><div class="essay-body">{body}</div></article><footer class="essay-end"><a class="writing-back" href="/writing/">← Return to Writing</a></footer></main><dialog class="art-dialog" aria-label="Enlarged artwork"><button type="button" autofocus>Close</button><img alt=""><p></p></dialog>'''
+    body = render(source)
+    schema = {'@context':'https://schema.org','@type':'Article','headline':item['title'],'description':item['subtitle'],'author':{'@type':'Person','name':item['author'],'url':BASE+'/'},'datePublished':item.get('published', item['date']),'inLanguage':'en','mainEntityOfPage':BASE+'/writing/'+item['slug']+'/'}
+    page = f'''<main id="main" class="essay"><article aria-labelledby="essay-title"><header class="essay-header"><a class="writing-back" href="/writing/">Writing</a><h1 id="essay-title">{esc(item['title'])}</h1><p class="essay-deck">{esc(item['subtitle'])}</p><p class="essay-byline">{item['author']}</p><div class="writing-meta"><time datetime="{item['date']}">{item['date_label']}</time></div></header><div class="essay-body">{body}</div></article><footer class="essay-end"><a class="writing-back" href="/writing/">← Return to Writing</a></footer></main><dialog class="art-dialog" aria-label="Enlarged artwork"><button type="button" autofocus>Close</button><img alt=""><p></p></dialog>'''
     (ROOT/'writing'/item['slug']/'index.html').write_text(shell(item['title'],item['subtitle'],'/writing/'+item['slug']+'/',page,schema))
 listing = '<main id="main" class="index-page"><header class="writing-index-header"><p class="writing-back">Mohid A. Khan</p><h1>Writing</h1></header><div class="essay-shelf">' + ''.join(feature(i, 'h2') for i in items) + '</div></main>'
 (ROOT/'writing/index.html').write_text(shell('Writing','Essays by Mohid A. Khan.','/writing/',listing))
@@ -109,4 +107,4 @@ if 'href="assets/writing.css"' not in s:
 if '<li><a href="#writing">Writing</a></li>' not in s:
     s = s.replace('<li><a href="#about">About</a></li>','<li><a href="#about">About</a></li>\n    <li><a href="#writing">Writing</a></li>')
 home.write_text(s)
-print('Built',len(items),'essay(s):', ', '.join(f"{i['title']} ({i['reading_time']} min)" for i in items))
+print('Built',len(items),'essay(s):', ', '.join(i['title'] for i in items))

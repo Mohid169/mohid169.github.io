@@ -6,7 +6,7 @@ This is a static GitHub Pages site. Generated HTML is committed; deployment need
 
 1. Edit `writing/<slug>/essay.md`. The first title, subtitle, byline, and horizontal rule are the source header. Prose begins after that rule. Keep the supplied source intact; image directives are replaced during rendering.
 2. Keep title, subtitle, author, display month, and actual publication day in `writing/essays.json`. Add future essays here in newest-first order and create their Markdown files.
-3. Run `python3 scripts/build_writing.py` from the repository root. This updates the essay pages, `/writing/` index, and the marked Writing block on the homepage. Reading time is estimated at 230 words/minute, excluding references and image directives.
+3. Run `python3 scripts/build_writing.py` from the repository root. This updates the essay pages, `/writing/` index, and the marked Writing block on the homepage.
 4. Preview with `python3 -m http.server 8000` and open `http://localhost:8000/writing/`.
 
 The small renderer supports the Markdown used by this essay: paragraphs, second-level headings, italics, a literary blockquote, and numbered footnotes. It deliberately does not require a Markdown package. Add new image directives and verified credits to `IMAGES` in the build script. Shared editorial styling and progressive enhancements live in `assets/writing.css` and `assets/writing.js`. Linked artwork files remain accessible without JavaScript; with JavaScript they open in a native modal dialog supporting Escape, keyboard focus containment, and focus restoration.
@@ -21,4 +21,4 @@ Reviewed rendered Chrome screenshots at 1440px desktop, 820px tablet, 390px mobi
 
 `.nojekyll` tells GitHub Pages to serve these committed files directly. Publication is through the existing `main` branch/root configuration.
 
-The Writing index and homepage use square, clickable essay covers with captions and metadata below. The shelf grows from one to three columns with the viewport. On the homepage, Writing follows About, followed by Experience and then Technical Skills. Existing biography, experience, research, education, publications and quotations are preserved.
+The Writing index and homepage use square, clickable essay covers with captions and publication dates below. The shelf grows from one to three columns with the viewport. On the homepage, Writing follows About, followed by Experience and then Technical Skills. Existing biography, experience, research, education, publications and quotations are preserved.
