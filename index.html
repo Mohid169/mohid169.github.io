@@ -57,7 +57,7 @@ body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--bg);color:v
 }
 .nav.lit .nav-links a{color:var(--muted);}
 .nav-links a:hover{color:var(--crimson)!important;}
-.nav-mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-mobile-toggle{border:0;background:transparent;display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
 .nav-mobile-toggle span{display:block;width:22px;height:1px;background:rgba(247,243,236,0.7);transition:background .3s;}
 .nav.lit .nav-mobile-toggle span{background:var(--mid);}
 
@@ -531,6 +531,7 @@ section{scroll-margin-top:64px;}
   .footer{flex-direction:column;align-items:flex-start;gap:1.2rem;padding:5vh 2.5rem 6vh;}
 }
 </style>
+<link rel="stylesheet" href="assets/writing.css">
 </head>
 <body>
 <!-- NAV -->
@@ -541,10 +542,11 @@ section{scroll-margin-top:64px;}
     <li><a href="#experience">Experience</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
+    <li><a href="#writing">Writing</a></li>
   </ul>
-  <div class="nav-mobile-toggle" id="toggle" aria-label="Menu">
+  <button type="button" class="nav-mobile-toggle" id="toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 <!-- HERO -->
 <header class="hero">
@@ -876,6 +878,10 @@ section{scroll-margin-top:64px;}
     </div>
   </div>
 </section>
+<!-- WRITING:START -->
+<section id="writing" aria-labelledby="writing-heading"><div class="wrap section"><h2 id="writing-heading" class="eyebrow">Writing</h2><article class="writing-feature"><h3><a href="/writing/the-maturation-of-ambition/">The Maturation of Ambition</a></h3><p class="writing-subtitle">Reflections on hard work, greatness, and a life well lived.</p><p class="writing-meta"><time datetime="2026-12">December 2026</time><span>11 min read</span></p></article></div></section>
+<div class="rule"></div>
+<!-- WRITING:END -->
 <!-- HADITH BAND -->
 <div class="hadith">
   <p class="hadith-arabic">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</p>
@@ -905,9 +911,12 @@ section{scroll-margin-top:64px;}
   onScroll();
   var toggle = document.getElementById('toggle');
   var links  = document.getElementById('nav-links');
-  toggle.addEventListener('click', function(){ links.classList.toggle('open'); });
+  function closeMenu(){ links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  toggle.addEventListener('click', function(){ toggle.setAttribute('aria-expanded', String(links.classList.toggle('open'))); });
+  links.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
   document.addEventListener('click', function(e){
-    if(!nav.contains(e.target)) links.classList.remove('open');
+    if(!nav.contains(e.target)) closeMenu();
   });
 })();
 </script>
