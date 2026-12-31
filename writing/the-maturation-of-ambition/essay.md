@@ -64,7 +64,11 @@ There is much about Silicon Valley that I admire. The concentration of ambitious
 
 It is also a deeply peculiar place.
 
-Consider the enthusiasm in certain startup circles for the Chinese working model known as 996, working from nine in the morning until nine in the evening, six days a week. Having worked alongside Chinese engineers, I have developed a profound appreciation for their ingenuity, resourcefulness and work ethic.
+Consider the enthusiasm in certain startup circles for the Chinese working model known as 996, working from nine in the morning until nine in the evening, six days a week. There is something rather peculiar about importing a practice that has attracted considerable criticism in China itself. In 2021, the country's Supreme People's Court and labor ministry made clear that mandatory 996 schedules violated existing labor law.[^3]
+
+Having worked alongside Chinese engineers, I have developed a profound appreciation for their ingenuity, resourcefulness and work ethic.
+
+There is also a distinction between hours spent at the workplace and hours spent actively working. Companies such as Huawei, Tencent and DJI have accommodated *wuxiu* (午休), or midday rest, with extended lunch breaks and designated napping periods.[^4][^5] This does not make prolonged working hours harmless. It does make the working day rather more complicated than its advertised start and finish.
 
 China's industrial capabilities are the product of decades of investment in manufacturing infrastructure, supply-chain density, specialized engineering expertise and a fiercely competitive commercial environment.
 
@@ -92,9 +96,9 @@ Specialization of expertise need not become specialization of identity.
 
 One of the more consequential lessons I have learned is that stress must be actively managed.
 
-In physiology, the concept of allostatic load describes the cumulative burden placed upon the body through repeated or prolonged adaptation to stress. The same biological mechanisms that allow us to respond effectively to immediate challenges can become damaging when continually activated.[^3]
+In physiology, the concept of allostatic load describes the cumulative burden placed upon the body through repeated or prolonged adaptation to stress. The same biological mechanisms that allow us to respond effectively to immediate challenges can become damaging when continually activated.[^6]
 
-A 2021 joint analysis by the World Health Organization and the International Labour Organization associated working 55 or more hours per week with a 35% higher risk of stroke and a 17% higher risk of dying from ischemic heart disease, relative to a 35-to-40-hour workweek.[^4] While these are population-level findings, they deserve particular attention in communities that routinely celebrate exceptionally long working hours.
+A 2021 joint analysis by the World Health Organization and the International Labour Organization associated working 55 or more hours per week with a 35% higher risk of stroke and a 17% higher risk of dying from ischemic heart disease, relative to a 35-to-40-hour workweek.[^7] While these are population-level findings, they deserve particular attention in communities that routinely celebrate exceptionally long working hours.
 
 My bout of whooping cough was, of course, the result of a bacterial infection, not ambition. But that period of my life forced me to confront how little consideration I had given to my own well-being.
 
@@ -170,6 +174,12 @@ I do not regard these aspirations as competing with the ambition that has charac
 
 [^2]: Pencavel, J. (2015). The productivity of working hours. The Economic Journal, 125(589), 2052–2076.
 
-[^3]: McEwen, B. S. (1998). Protective and damaging effects of stress mediators. The New England Journal of Medicine, 338, 171–179.
+[^3]: Reuters. (2021). Chinese authorities say overtime '996' policy is illegal. https://www.investing.com/news/stock-market-news/chinese-authorities-say-overtime-996-policy-is-illegal-2601195
 
-[^4]: World Health Organization & International Labour Organization. (2021). Long working hours increasing deaths from heart disease and stroke. https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo
+[^4]: Langley, W. (2025). The economic miracle of China’s midday naps. Financial Times. https://www.ft.com/content/960d333f-ed0f-4ba9-a375-cf42e44d5c59
+
+[^5]: Venters, W., & Sørensen, C. (2018). Naps in the office – is this the secret behind China’s digital success? London School of Economics, Management with Impact. https://blogs.lse.ac.uk/management/2018/01/09/naps-in-the-office-is-this-the-secret-behind-chinas-digital-success/
+
+[^6]: McEwen, B. S. (1998). Protective and damaging effects of stress mediators. The New England Journal of Medicine, 338, 171–179.
+
+[^7]: World Health Organization & International Labour Organization. (2021). Long working hours increasing deaths from heart disease and stroke. https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo
