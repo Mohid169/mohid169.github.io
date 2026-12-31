@@ -10,6 +10,14 @@
     links.addEventListener('click', close);
     document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
   }
+  const photo = document.querySelector('figure.photo');
+  if (photo) {
+    const labelViewer = () => photo.querySelectorAll('iframe').forEach(frame => {
+      if (!frame.title) frame.title = 'Imran Khan lifting the 1992 Cricket World Cup — Getty Images';
+    });
+    labelViewer();
+    new MutationObserver(labelViewer).observe(photo, { childList: true, subtree: true });
+  }
   const dialog = document.querySelector('.art-dialog');
   if (!dialog || !dialog.showModal) return;
   const image = dialog.querySelector('img');
