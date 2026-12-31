@@ -49,3 +49,15 @@ The bibliography wording supplied by the author is preserved. Links added:
 4. WHO / ILO news release (17 May 2021): https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo . The release reports the supplied 35% and 17% figures. Added a separate direct link to the original analysis, *Environment International* 154, 106595: https://doi.org/10.1016/j.envint.2021.106595 . No author prose or medical interpretation was changed.
 
 Publication links may lead to publisher access restrictions; no paywalled content is copied or locally hosted.
+
+## User-selected gallery update
+
+The author selected this ESPNcricinfo gallery as the preferred source: https://www.cricinfo.com/series/benson-hedges-world-cup-1991-92-60924/england-vs-pakistan-final-65156/match-photo . The gallery could not be accessed by the browsing tool, so no specific image credit or publication license could be verified. The essay links to the gallery; no photograph from it is downloaded, hotlinked, or embedded. The Getty record above remains historical sourcing information, not a claimed credit for the Cricinfo gallery.
+
+## Official Getty Embed — current implementation
+
+The author requested an embed instead of a locally hosted photograph. Getty’s public oEmbed endpoint returned an authorized viewer for Adrian Murrell’s trophy-lift photograph, asset 1245332: https://www.gettyimages.com/detail/1245332 . The provider response is retained in `writing/imran-embed.json`; its supplied HTML is used with an explicit HTTPS script URL. No photograph is copied, hotlinked as a standalone image, or stripped of credit/branding. This supersedes the earlier archival-link-only implementation.
+
+Provider: https://embed.gettyimages.com/oembed?url=https%3A%2F%2Fwww.gettyimages.com%2Fdetail%2F1245332&format=json
+
+Getty offers Embed for non-commercial editorial websites and blogs: https://www.gettyimages.co.uk/resources/embed . Terms: https://www.gettyimages.co.uk/company/terms . This viewer is used only in the personal editorial essay, not on promotional homepage content. Getty retains control of availability, branding, and viewer behavior. A separate paid download/publication license has not been purchased; the reuse basis is Getty’s official Embed service.

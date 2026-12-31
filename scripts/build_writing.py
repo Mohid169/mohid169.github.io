@@ -23,7 +23,9 @@ def inline(text):
 
 def figure(key):
     if key == '01':
-        return '<aside class="archive-link" aria-label="Archival photograph"><a href="https://www.gettyimages.co.uk/detail/news-photo/imran-khan-the-captain-of-pakistan-displays-the-cricket-news-photo/1247004">Imran Khan lifts the Cricket World Cup, Melbourne, 1992.</a><br>View the archival photograph · Ben Radford / Getty Images</aside>'
+        embed = json.loads((ROOT/'writing/imran-embed.json').read_text())['html']
+        embed = embed.replace("src='//embed-cdn.gettyimages.com", "src='https://embed-cdn.gettyimages.com")
+        return '<figure class="getty-figure"><div class="getty-embed">' + embed + '</div><figcaption>Imran Khan lifts the Cricket World Cup, Melbourne, 1992.<span class="credit"><a href="https://www.gettyimages.com/detail/1245332">Adrian Murrell / Getty Images</a></span></figcaption></figure>'
     name, kind, width, height, caption, alt, credit, url = IMAGES[key]
     variants = [640, 1270] if name == 'thinker' else [640, 1280, 2400]
     srcset = ', '.join(f'/assets/writing/{name}-{w}.webp {w}w' for w in variants)

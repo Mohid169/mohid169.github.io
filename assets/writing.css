@@ -117,3 +117,7 @@ body:has(.art-dialog[open]){overflow:hidden}
  .essay-shelf .writing-subtitle{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.hero-bg,.hero-name,.hero-sub,.hero-actions,.hero-ticker{animation:none!important;opacity:1!important}}
+
+.essay-body figure.getty-figure{max-width:594px;margin:44px auto 48px}
+.getty-embed{width:100%;min-height:160px}
+.getty-embed iframe{max-width:100%;border:0}
